@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JARVIS AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #050d18;
+  color: #54d9ff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app {
+  width: 100%;
+  max-width: 430px;
+}
+
+h1 {
+  letter-spacing: 9px;
+  font-size: 35px;
+}
+
+.sub {
+  color: #7899ad;
+  letter-spacing: 4px;
+}
+
+.circle {
+  width: 210px;
+  height: 210px;
+  border: 2px solid #24caff;
+  border-radius: 50%;
+  margin: 45px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px #087dbb,
+              inset 0 0 30px #087dbb;
+}
+
+button {
+  background: #092b42;
+  color: #54d9ff;
+  border: 1px solid #27caff;
+  border-radius: 12px;
+  padding: 15px 22px;
+  font-size: 16px;
+  margin: 8px;
+}
+
+#status {
+  color: #a9d9ec;
+  min-height: 25px;
+}
+
+#answer {
+  color: white;
+  line-height: 1.6;
+  min-height: 55px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<h1>J.A.R.V.I.S</h1>
+
+<div class="sub">
+PERSONAL AI SYSTEM
+</div>
+
+<div class="circle">
+  <div>
+    <div style="font-size:55px">◉</div>
+    <div>JARVIS ONLINE</div>
+  </div>
+</div>
+
+<p id="status">SYSTEM READY</p>
+
+<p id="answer">
+Hello! I am JARVIS. How can I help you?
+</p>
+
+<button onclick="listen()">
+🎙 TALK TO JARVIS
+</button>
+
+<button onclick="speak('Hello! How may I assist you?')">
+🔊 TEST VOICE
+</button>
+
+</div>
+
+<script>
+
+function speak(text) {
+
+  document.getElementById("answer").innerText = text;
+
+  speechSynthesis.cancel();
+
+  let msg = new SpeechSynthesisUtterance(text);
+
+  msg.rate = 0.95;
+
+  speechSynthesis.speak(msg);
+}
+
+function listen() {
+
+  const SR = window.SpeechRecognition ||
+             window.webkitSpeechRecognition;
+
+  if (!SR) {
+    speak("Speech recognition is not supported here.");
+    return;
+  }
+
+  const recognition = new SR();
+
+  recognition.lang = "en-IN";
+
+  recognition.onstart = () => {
+    document.getElementById("status").innerText =
+      "LISTENING...";
+  };
+
+  recognition.onresult = (event) => {
+
+    const command =
+      event.results[0][0].transcript.toLowerCase();
+
+    document.getElementById("status").innerText =
+      "COMMAND RECEIVED";
+
+    if (command.includes("hello")) {
+
+      speak("Hello! I am JARVIS. How can I help?");
+
+    } else if (command.includes("time")) {
+
+      speak("The time is " +
+        new Date().toLocaleTimeString());
+
+    } else if (command.includes("date")) {
+
+      speak("Today is " +
+        new Date().toDateString());
+
+    } else if (command.includes("open youtube")) {
+
+      speak("Opening YouTube");
+
+      window.open("https://m.youtube.com", "_blank");
+
+    } else {
+
+      speak("I heard " + command +
+        ". I am ready for your next command.");
+    }
+  };
+
+  recognition.onerror = () => {
+    document.getElementById("status").innerText =
+      "VOICE ERROR";
+  };
+
+  recognition.onend = () => {
+    document.getElementById("status").innerText =
+      "SYSTEM READY";
+  };
+
+  recognition.start();
+}
+
+</script>
+
+</body>
+</html>
